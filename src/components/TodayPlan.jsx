@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
-import { getDailyPlan } from "../utils/recommend";
 import { MEAL_TIMES } from "../data/options";
 import MealCard from "./MealCard";
 import CheatCard from "./CheatCard";
 import { isCheatDay } from "../utils/cheatDay";
-import { getBmi, bmiLabel } from "../utils/body";
 import {
   askPermission, startMealReminders, sendTestNotification, notificationsSupported,
 } from "../utils/notifications";
