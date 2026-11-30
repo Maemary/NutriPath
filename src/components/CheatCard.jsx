@@ -1,6 +1,6 @@
 import { cheatFoodsList, cheatWarning } from "../utils/cheatDay";
 
-export default function CheatCard({ profile, time }) {
+export default function CheatCard({ profile, time, eaten, onToggleEaten }) {
   const foods = cheatFoodsList(profile);
   const warning = cheatWarning(profile);
 
@@ -20,6 +20,9 @@ export default function CheatCard({ profile, time }) {
         <li>Back on plan tomorrow. One meal won't undo your progress.</li>
       </ul>
       {warning && <p className="warning">⚠️ {warning}</p>}
+      <button className={`eaten-btn ${eaten ? "done" : ""}`} onClick={onToggleEaten}>
+        {eaten ? "✓ Eaten" : "Mark as eaten"}
+      </button>
     </div>
   );
 }

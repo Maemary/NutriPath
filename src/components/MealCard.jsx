@@ -1,4 +1,4 @@
-export default function MealCard({ type, label, time, rec, selected, onSelect, conditions }) {
+export default function MealCard({ type, label, time, rec, selected, onSelect, conditions, eaten, onToggleEaten }) {
   if (!rec.main) {
     return (
       <div className={`meal-card meal-${type}`}>
@@ -13,7 +13,7 @@ export default function MealCard({ type, label, time, rec, selected, onSelect, c
   const goodFor = meal.goodFor.filter((c) => conditions.includes(c));
 
   return (
-    <div className={`meal-card meal-${type}`}>
+    <div className={`meal-card meal-${type} ${eaten ? "eaten" : ""}`}>
       <div className="meal-header">
         <h3>{label}</h3>
         <span>{time}</span>
@@ -49,6 +49,9 @@ export default function MealCard({ type, label, time, rec, selected, onSelect, c
           )}
         </div>
       )}
+      <button className={`eaten-btn ${eaten ? "done" : ""}`} onClick={onToggleEaten}>
+  {eaten ? "✓ Eaten" : "Mark as eaten"}
+</button>
     </div>
   );
 }

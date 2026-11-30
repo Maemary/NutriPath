@@ -8,6 +8,8 @@ import {
 } from "../utils/notifications";
 import { getDailyPlan, suggestSnacks } from "../utils/recommend";
 import { getBmi, bmiLabel, getCalorieTarget } from "../utils/body";
+import { loadProgress, toggleEaten, getStreak, dateKey } from "../utils/progress";
+
 
 const MEAL_TYPES = [
   ["breakfast", "Breakfast"],
@@ -15,7 +17,7 @@ const MEAL_TYPES = [
   ["dinner", "Dinner"],
 ];
 
-export default function TodayPlan({ profile, onOpenSettings }) {
+export default function TodayPlan({ profile, onOpenSettings, onOpenProgress }) {
   const plan = getDailyPlan(profile);
   const cheat = isCheatDay(profile);
   const mealTimes = { ...MEAL_TIMES, ...profile.mealTimes };
@@ -23,6 +25,9 @@ export default function TodayPlan({ profile, onOpenSettings }) {
   const bmiInfo = bmi && bmiLabel(bmi);
 
   const [choice, setChoice] = useState({ breakfast: 0, lunch: 0, dinner: 0 });
+  const [progress, setProgress] = useState(loadProgress);
+const eatenToday = progress.eaten[dateKey()] || [];
+const streak = getStreak(progress);
   const [permission, setPermission] = useState(
     notificationsSupported() ? Notification.permission : "unsupported"
   );
@@ -49,12 +54,16 @@ const snacks = target && !cheat && remaining >= 100 ? suggestSnacks(profile, rem
   return (
     <div>
       <div className="plan-header">
-        <div>
-          <h1>Hi, {profile.name} 👋</h1>
-          <p className="subtitle">{today} · Goal: {profile.conditions.join(", ")}</p>
-        </div>
-        <button className="secondary" onClick={onOpenSettings}>⚙️ Settings</button>
-      </div>
+  <div>
+    <h1>Hi, {profile.name} 👋</h1>
+    <p className="subtitle">{today} · Goal: {profile.conditions.join(", ")}</p>
+    {streak > 0 && <span className="streak">🔥 {streak}-day streak</span>}
+  </div>
+  <div className="header-actions">
+    <button className="secondary" onClick={onOpenProgress}>📈 Progress</button>
+    <button className="secondary" onClick={onOpenSettings}>⚙️ Settings</button>
+  </div>
+</div>
 
       <div className="stats">
         <div className="stat stat-total">
@@ -134,7 +143,9 @@ const snacks = target && !cheat && remaining >= 100 ? suggestSnacks(profile, rem
 
       {MEAL_TYPES.map(([type, label]) =>
         cheat && type === "dinner" ? (
-          <CheatCard key={type} profile={profile} time={mealTimes[type]} />
+          <CheatCard key={type} profile={profile} time={mealTimes[type]}
+            eaten={eatenToday.includes(type)}
+            onToggleEaten={() => setProgress(toggleEaten(type))} />
         ) : (
           <MealCard
             key={type}
@@ -143,6 +154,8 @@ const snacks = target && !cheat && remaining >= 100 ? suggestSnacks(profile, rem
             time={mealTimes[type]}
             rec={plan[type]}
             selected={choice[type]}
+            eaten={eatenToday.includes(type)}
+onToggleEaten={() => setProgress(toggleEaten(type))}
             onSelect={(i) => setChoice({ ...choice, [type]: i })}
             conditions={profile.conditions}
           />
