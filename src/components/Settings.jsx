@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CONDITIONS, ALLERGIES, FOODS, DAYS, MEAL_TIMES } from "../data/options";
 import { CheckList, BodyFields, FoodGroupPicker, LIKES_HINT } from "./Onboarding";
 import { isValidWeight, isValidHeight, isValidAge, toggleFood, hasEnoughLikes } from "../utils/body";
+import { exportData, importData } from "../utils/backup";
 
 const MEAL_LABELS = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 
@@ -17,6 +18,21 @@ activity: profile.activity ?? "",
     dislikes: profile.dislikes || [],
     mealTimes: { ...MEAL_TIMES, ...profile.mealTimes },
   });
+
+  const [backupMsg, setBackupMsg] = useState("");
+
+const handleImport = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = ""; // so choosing the same file again still works
+  if (!file) return;
+  if (!confirm("Restore this backup? It will replace your current profile and progress on this device.")) return;
+  try {
+    await importData(file);
+    window.location.reload(); // reload so every part of the app reads the restored data
+  } catch (err) {
+    setBackupMsg(err.message);
+  }
+};
 
   const toggle = (field, item) => setForm((f) => toggleFood(f, field, item));
 
@@ -112,9 +128,25 @@ activity: profile.activity ?? "",
         <button disabled={!canSave} onClick={() => onSave(form)}>Save changes</button>
       </div>
 
+      <section>
+  <h2>Backup</h2>
+  <p className="hint">
+    Your data is only saved on this device. Download a backup to keep it safe,
+    or to move NutriPath to a new phone.
+  </p>
+  <div className="buttons">
+    <button className="secondary" onClick={exportData}>⬇️ Download backup</button>
+    <label className="secondary file-btn">
+      ⬆️ Restore from backup
+      <input type="file" accept=".json,application/json" hidden onChange={handleImport} />
+    </label>
+  </div>
+  {backupMsg && <p className="warning">{backupMsg}</p>}
+</section>
+
       <section className="danger-zone">
         <h2>Reset</h2>
-        <p>Delete your profile and start again from the beginning.</p>
+        <p>Delete your profile and start again from the beginning. Download a backup first if you might want your data back.</p>
         <button className="danger-btn"
           onClick={() => { if (confirm("Delete your profile and start again?")) onReset(); }}>
           Reset profile

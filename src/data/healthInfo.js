@@ -112,6 +112,10 @@ export const FAQS = [
   q: "How is my calorie target worked out?",
   a: "We use the Mifflin-St Jeor formula with your weight, height, age and sex, multiplied by your activity level. Then we take off 500 kcal for weight loss or add 400 kcal for weight gain. It never goes below 1200 kcal (female) or 1500 kcal (male).",
 },
+{
+  q: "How do I move NutriPath to a new phone?",
+  a: "Go to ⚙️ Settings → Backup → Download backup, and send the file to your new phone (e.g. by email or WhatsApp). Open NutriPath there, finish onboarding, then use Restore from backup.",
+},
 ];
 
 // Simple swaps for everyday Nigerian meals
