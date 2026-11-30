@@ -80,7 +80,7 @@ activity: profile.activity ?? "",
       <section>
         <h2>Cheat day</h2>
         <input
-          placeholder="e.g. pizza, ice cream, jollof rice"
+          placeholder="e.g. suya, puff-puff, small chops, party jollof"
           value={form.cheatFoods}
           onChange={(e) => setForm({ ...form, cheatFoods: e.target.value })}
         />

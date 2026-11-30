@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CONDITIONS, ALLERGIES, FOODS, FOOD_GROUPS, DAYS, ACTIVITY_LEVELS, ICONS } from "../data/options";
+import { CONDITIONS, ALLERGIES, FOODS, FOOD_GROUPS, DAYS, ACTIVITY_LEVELS, ICONS, FOOD_NAMES } from "../data/options";
 import { isValidWeight, isValidHeight, isValidAge, toggleFood, hasEnoughLikes } from "../utils/body";
 
 export const LIKES_HINT =
@@ -40,7 +40,7 @@ export function CheckList({ items, selected, onToggle, variant }) {
             onChange={() => onToggle(item)}
           />
           {ICONS[item] && <span className="item-icon" aria-hidden="true">{ICONS[item]}</span>}
-          {item}
+          {FOOD_NAMES[item] || item}
         </label>
       ))}
     </div>
@@ -163,7 +163,7 @@ export default function Onboarding({ onFinish }) {
         <>
           <h2>What would you like on cheat days?</h2>
           <input
-            placeholder="e.g. pizza, ice cream, jollof rice"
+            placeholder="e.g. suya, puff-puff, small chops, party jollof"
             value={profile.cheatFoods}
             onChange={(e) => setProfile({ ...profile, cheatFoods: e.target.value })}
           />

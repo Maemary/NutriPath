@@ -51,7 +51,7 @@ export function FaqPanel() {
 
       <div className="side-card water-card">
         <h3>💧 Stay hydrated</h3>
-        <p>Aim for about 6–8 glasses of water a day, more if it's hot or you're active.</p>
+        <p>Aim for about 6–8 glasses of water a day (3–4 sachets of pure water), more if it's hot or you're active.</p>
       </div>
     </aside>
   );

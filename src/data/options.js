@@ -11,24 +11,35 @@ export const ALLERGIES = [
 export const FOOD_GROUPS = [
   {
     name: "Carbs", why: "for energy", min: 2,
-    items: ["Rice", "Yam", "Plantain", "Oats", "Pasta", "Bread"],
+    items: ["Rice", "Yam", "Plantain", "Swallow", "Corn", "Oats", "Pasta", "Bread"],
   },
   {
     name: "Proteins", why: "for muscle and repair", min: 2,
-    items: ["Chicken", "Fish", "Beef", "Eggs", "Beans", "Tofu"],
+    items: ["Chicken", "Fish", "Beef", "Goat meat", "Eggs", "Beans", "Tofu"],
   },
   {
     name: "Fruits & vegetables", why: "for vitamins and minerals", min: 1,
-    items: ["Fruits", "Vegetables"],
+    items: ["Fruits", "Vegetables", "Leafy greens", "Okra"],
   },
 ];
+
+// Local names shown in brackets in the food lists (the saved value stays the same)
+export const FOOD_NAMES = {
+  Plantain: "Plantain (dodo, boli)",
+  Swallow: "Swallow (eba, amala, semo)",
+  Corn: "Corn (pap, agidi)",
+  Beans: "Beans (ewa)",
+  "Leafy greens": "Leafy greens (ugwu, efo)",
+  Okra: "Okra (ila)",
+  Peanuts: "Peanuts (groundnuts)",
+};
 
 // Small picture shown next to each food / allergy (change any emoji here)
 export const ICONS = {
   // foods
-  Rice: "🍚", Yam: "🍠", Plantain: "🍌", Oats: "🥣", Pasta: "🍝", Bread: "🍞",
-  Chicken: "🍗", Fish: "🐟", Beef: "🥩", Eggs: "🥚", Beans: "🫘", Tofu: "🧈",
-  Fruits: "🍎", Vegetables: "🥦",
+  Rice: "🍚", Yam: "🍠", Plantain: "🍌", Swallow: "🍙", Corn: "🌽", Oats: "🥣", Pasta: "🍝", Bread: "🍞",
+  Chicken: "🍗", Fish: "🐟", Beef: "🥩", "Goat meat": "🐐", Eggs: "🥚", Beans: "🫘", Tofu: "🧈",
+  Fruits: "🍎", Vegetables: "🥦", "Leafy greens": "🥬", Okra: "🥒",
   // allergies
   Peanuts: "🥜", "Tree nuts": "🌰", Dairy: "🥛", Gluten: "🌾", Shellfish: "🦐", Soy: "🫛",
 };
