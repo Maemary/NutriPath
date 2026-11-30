@@ -113,3 +113,22 @@ export const FAQS = [
   a: "We use the Mifflin-St Jeor formula with your weight, height, age and sex, multiplied by your activity level. Then we take off 500 kcal for weight loss or add 400 kcal for weight gain. It never goes below 1200 kcal (female) or 1500 kcal (male).",
 },
 ];
+
+// Simple swaps for everyday Nigerian meals
+export const SWAPS = [
+  { from: "White rice", to: "Ofada or brown rice" },
+  { from: "Fried dodo", to: "Boiled or roasted plantain (boli)" },
+  { from: "Malt & soft drinks", to: "Water or zobo with no added sugar" },
+  { from: "Fried meat in stew", to: "Grilled fish or skinless chicken" },
+  { from: "Lots of seasoning cubes", to: "Crayfish, iru, fresh pepper & herbs" },
+  { from: "White bread", to: "Whole-wheat bread" },
+  { from: "Puff-puff & chin chin", to: "Groundnuts, fruit or roasted corn" },
+];
+
+// Portion sizes using your own hand (it grows with you, so it fits your body)
+export const PORTIONS = [
+  { icon: "✊", size: "1 fist", what: "Carbs: swallow, rice, yam, pasta or plantain" },
+  { icon: "✋", size: "1 palm", what: "Protein: fish, chicken, meat, beans or eggs" },
+  { icon: "🙌", size: "2 cupped hands", what: "Vegetables: ugwu, efo, salad, okra" },
+  { icon: "👍", size: "1 thumb", what: "Fats: oil, butter or groundnut paste" },
+];

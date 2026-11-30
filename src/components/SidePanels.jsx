@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TIPS, FACTS, FAQS } from "../data/healthInfo";
+import { TIPS, FACTS, FAQS, SWAPS, PORTIONS } from "../data/healthInfo";
 
 // Left side: tips for the user's goals + a "fact of the day"
 export function TipsPanel({ profile }) {
@@ -31,6 +31,19 @@ export function TipsPanel({ profile }) {
           </div>
         ))}
       </div>
+
+      <div className="side-card">
+        <h3>🔄 Healthy swaps</h3>
+        <ul className="swaps">
+          {SWAPS.map((s) => (
+            <li key={s.from}>
+              <span className="swap-from">{s.from}</span>
+              <span className="swap-arrow" aria-hidden="true">→</span>
+              <span className="swap-to">{s.to}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </aside>
   );
 }
@@ -47,6 +60,27 @@ export function FaqPanel() {
             <p>{a}</p>
           </details>
         ))}
+      </div>
+
+      <div className="side-card">
+        <h3>🍽️ Portion guide</h3>
+        <p>No scale? Use your hand. Per meal:</p>
+        <ul className="portions">
+          {PORTIONS.map((p) => (
+            <li key={p.size}>
+              <span className="portion-icon" aria-hidden="true">{p.icon}</span>
+              <span><b>{p.size}</b>: {p.what}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="side-card move-card">
+        <h3>🚶 Move more</h3>
+        <p>
+          Aim for 30 minutes of movement on most days. A brisk walk, dancing, house chores
+          or taking the stairs all count, and 10 minutes at a time is fine.
+        </p>
       </div>
 
       <div className="side-card water-card">
