@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon-192.png", "icon-512.png"],
       manifest: {
-        name: "Diet Plan App",          // full name (rename if you like)
-        short_name: "Diet Plan",        // name under the phone icon
+        name: "NutriPath – Healthy Meal Plans", // full name
+        short_name: "NutriPath",        // name under the phone icon
         description: "Personalised healthy meal plans and reminders",
         theme_color: "#0b1220",
         background_color: "#0b1220",

@@ -38,7 +38,13 @@ export default function App() {
   return (
     <div className="layout">
       <TipsPanel profile={profile} />
-      <main className="app">{main}</main>
+      <main className="app">
+        <header className="brand">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span className="brand-text">NutriPath</span>
+        </header>
+        {main}
+      </main>
       <FaqPanel />
       <ThemeToggle />
     </div>

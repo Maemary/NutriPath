@@ -62,6 +62,8 @@ export default function Onboarding({ onFinish }) {
 
       {step === 1 && (
         <>
+          <h1 className="welcome">Welcome to <span className="brand-text">NutriPath</span> 🌿</h1>
+          <p className="hint">A few quick questions and we'll build meal plans around your health goals.</p>
           <h2>What's your name?</h2>
           <input
             value={profile.name}

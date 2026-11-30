@@ -87,6 +87,16 @@ body {
   justify-content: center; gap: 24px; padding: 24px 16px; max-width: 1400px; margin: 0 auto;
 }
 .app { min-width: 0; }
+
+/* NutriPath logo + name */
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.brand img { border-radius: 8px; }
+.brand-text {
+  font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em;
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.welcome { margin: 16px 0 4px; font-size: 1.6rem; }
+.welcome .brand-text { font-size: inherit; }
 h1, h2 { color: var(--heading); }
 
 /* ============ Buttons & inputs ============ */
