@@ -1,4 +1,3 @@
-import { MEALS } from "../data/meals";
 import { MEALS, SNACKS } from "../data/meals";
 import { getCalorieTarget } from "./body";
 
