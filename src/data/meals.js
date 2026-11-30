@@ -256,4 +256,18 @@ export const MEALS = [
     goodFor: ["Weight gain", "High cholesterol"],
     avoidFor: [],
   },
+
+  
+];
+
+export const SNACKS = [
+  { name: "Banana", calories: 105, allergens: [], foods: ["Fruits"] },
+  { name: "Fruit salad", calories: 120, allergens: [], foods: ["Fruits"] },
+  { name: "Carrot sticks with hummus", calories: 120, allergens: [], foods: ["Vegetables", "Beans"] },
+  { name: "Boiled egg & cucumber slices", calories: 90, allergens: ["Eggs"], foods: ["Eggs", "Vegetables"] },
+  { name: "Greek yogurt with honey", calories: 150, allergens: ["Dairy"], foods: [] },
+  { name: "Handful of mixed nuts", calories: 180, allergens: ["Tree nuts"], foods: [] },
+  { name: "Apple with peanut butter", calories: 200, allergens: ["Peanuts"], foods: ["Fruits"] },
+  { name: "Whole-wheat toast with avocado", calories: 220, allergens: ["Gluten"], foods: ["Bread", "Fruits"] },
+  { name: "Oat & banana smoothie", calories: 250, allergens: ["Dairy"], foods: ["Oats", "Fruits"] },
 ];

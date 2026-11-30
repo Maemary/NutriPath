@@ -1,3 +1,4 @@
+import { ACTIVITY_LEVELS } from "../data/options";
 // Weight in kg, height in cm (stored as text from the form, so convert with Number)
 
 export function isValidWeight(w) {
@@ -34,4 +35,34 @@ export function toggleFood(data, field, item) {
   };
   if (adding && other) next[other] = (data[other] || []).filter((x) => x !== item);
   return next;
+}
+
+export function isValidAge(a) {
+  const n = Number(a);
+  return a !== "" && Number.isInteger(n) && n >= 13 && n <= 100;
+}
+
+// true when we have everything the formula needs
+export function hasTargetInfo(p) {
+  return isValidWeight(p.weight ?? "") && isValidHeight(p.height ?? "") &&
+    isValidAge(p.age ?? "") && Boolean(p.sex) && Boolean(p.activity);
+}
+
+// Mifflin-St Jeor x activity, adjusted for the user's goal
+export function getCalorieTarget(profile) {
+  if (!hasTargetInfo(profile)) return null;
+
+  const w = Number(profile.weight), h = Number(profile.height), a = Number(profile.age);
+  const bmr = 10 * w + 6.25 * h - 5 * a + (profile.sex === "male" ? 5 : -161);
+  const factor = ACTIVITY_LEVELS.find((l) => l.id === profile.activity)?.factor || 1.2;
+  let target = bmr * factor;
+
+  const loss = profile.conditions.includes("Weight loss");
+  const gain = profile.conditions.includes("Weight gain");
+  if (loss && !gain) target -= 500;
+  if (gain && !loss) target += 400;
+
+  // never recommend too little
+  const minimum = profile.sex === "male" ? 1500 : 1200;
+  return Math.round(Math.max(target, minimum) / 10) * 10;
 }

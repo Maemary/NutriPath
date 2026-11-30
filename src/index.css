@@ -283,3 +283,11 @@ input::placeholder { color: var(--muted); }
   .stat-missing { grid-column: span 1; }
   .body-fields { grid-template-columns: 1fr; }
 }
+.body-fields .full { grid-column: 1 / -1; }
+.target-bar { height: 6px; background: rgba(255, 255, 255, .3); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+.target-bar div { height: 100%; background: #fff; border-radius: 999px; transition: width .3s; }
+.snack-box { background: var(--green-soft); border: 1px solid var(--green); border-radius: 14px;
+  padding: 12px 16px; margin-bottom: 16px; }
+.snack-box ul { margin: 8px 0 0; padding-left: 18px; }
+.over-box { background: rgba(245, 158, 11, .12); border: 1px solid var(--amber); border-radius: 14px;
+  padding: 12px 16px; margin-bottom: 16px; }

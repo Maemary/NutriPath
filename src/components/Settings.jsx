@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CONDITIONS, ALLERGIES, FOODS, DAYS, MEAL_TIMES } from "../data/options";
 import { CheckList, BodyFields } from "./Onboarding";
-import { isValidWeight, isValidHeight, toggleFood } from "../utils/body";
+import { isValidWeight, isValidHeight, isValidAge, toggleFood } from "../utils/body";
 
 const MEAL_LABELS = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 
@@ -11,6 +11,9 @@ export default function Settings({ profile, onSave, onCancel, onReset }) {
     ...profile,
     weight: profile.weight ?? "",   // older profiles don't have these yet
     height: profile.height ?? "",
+    age: profile.age ?? "",
+sex: profile.sex ?? "",
+activity: profile.activity ?? "",
     dislikes: profile.dislikes || [],
     mealTimes: { ...MEAL_TIMES, ...profile.mealTimes },
   });
@@ -25,6 +28,7 @@ export default function Settings({ profile, onSave, onCancel, onReset }) {
     form.conditions.length > 0 &&
     isValidWeight(form.weight) &&
     isValidHeight(form.height) &&
+    isValidAge(form.age) && form.sex !== "" && form.activity !== "" &&
     Object.values(form.mealTimes).every((t) => t !== ""); // no empty meal times
 
   return (
@@ -40,7 +44,7 @@ export default function Settings({ profile, onSave, onCancel, onReset }) {
       </section>
 
       <section>
-        <h2>Weight & height</h2>
+        <h2>About you</h2>
         <BodyFields data={form} onChange={setForm} />
       </section>
 

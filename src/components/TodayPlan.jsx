@@ -8,6 +8,8 @@ import { getBmi, bmiLabel } from "../utils/body";
 import {
   askPermission, startMealReminders, sendTestNotification, notificationsSupported,
 } from "../utils/notifications";
+import { getDailyPlan, suggestSnacks } from "../utils/recommend";
+import { getBmi, bmiLabel, getCalorieTarget } from "../utils/body";
 
 const MEAL_TYPES = [
   ["breakfast", "Breakfast"],
@@ -38,6 +40,9 @@ export default function TodayPlan({ profile, onOpenSettings }) {
     const options = [plan[t].main, ...plan[t].alternatives];
     return sum + (options[choice[t]]?.calories || 0);
   }, 0);
+  const target = getCalorieTarget(profile);
+const remaining = target ? target - total : 0;
+const snacks = target && !cheat && remaining >= 100 ? suggestSnacks(profile, remaining) : [];
 
   const today = new Date().toLocaleDateString(undefined, {
     weekday: "long", day: "numeric", month: "long",
@@ -55,11 +60,18 @@ export default function TodayPlan({ profile, onOpenSettings }) {
 
       <div className="stats">
         <div className="stat stat-total">
-          <span className="stat-label">Today</span>
-          <span className="stat-value">{total}</span>
-          <span className="stat-unit">kcal{cheat && " + treat"}</span>
-        </div>
-        {bmi ? (
+  <span className="stat-label">Today</span>
+  <span className="stat-value">{total}</span>
+  <span className="stat-unit">
+    {target ? `of ${target} kcal` : "kcal"}{cheat && " + treat"}
+  </span>
+  {target && (
+    <div className="target-bar">
+      <div style={{ width: `${Math.min(100, (total / target) * 100)}%` }} />
+    </div>
+  )}
+</div>
+        {bmi && target ? (
           <>
             <div className="stat">
               <span className="stat-label">Weight</span>
@@ -79,7 +91,7 @@ export default function TodayPlan({ profile, onOpenSettings }) {
           </>
         ) : (
           <button className="stat stat-missing" onClick={onOpenSettings}>
-            ➕ Add your weight & height in Settings
+            ➕ Add your age, sex & activity in Settings
           </button>
         )}
       </div>
@@ -107,6 +119,20 @@ export default function TodayPlan({ profile, onOpenSettings }) {
           🎉 It's your cheat day! Breakfast and lunch stay healthy, dinner is your treat.
         </div>
       )}
+
+      {snacks.length > 0 && (
+  <div className="snack-box">
+    <b>🍎 You're {remaining} kcal under your target.</b> Add a healthy snack:
+    <ul>
+      {snacks.map((s) => <li key={s.name}>{s.name} · {s.calories} kcal</li>)}
+    </ul>
+  </div>
+)}
+{target && remaining < -150 && !cheat && (
+  <div className="over-box">
+    ⚖️ Today's plan is {-remaining} kcal over your target. Try a lighter alternative for one meal.
+  </div>
+)}
 
       {MEAL_TYPES.map(([type, label]) =>
         cheat && type === "dinner" ? (

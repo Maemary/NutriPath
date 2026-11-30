@@ -89,4 +89,8 @@ export const FAQS = [
     q: "Is this medical advice?",
     a: "No. The app gives general suggestions. Always follow your doctor's or dietitian's advice for your condition.",
   },
+  {
+  q: "How is my calorie target worked out?",
+  a: "We use the Mifflin-St Jeor formula with your weight, height, age and sex, multiplied by your activity level. Then we take off 500 kcal for weight loss or add 400 kcal for weight gain. It never goes below 1200 kcal (female) or 1500 kcal (male).",
+},
 ];

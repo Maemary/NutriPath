@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { CONDITIONS, ALLERGIES, FOODS, DAYS } from "../data/options";
-import { isValidWeight, isValidHeight, toggleFood } from "../utils/body";
+import { CONDITIONS, ALLERGIES, FOODS, DAYS, ACTIVITY_LEVELS } from "../data/options";
+import { isValidWeight, isValidHeight, isValidAge, toggleFood } from "../utils/body";
+
 
 export function CheckList({ items, selected, onToggle, variant }) {
   return (
@@ -20,28 +21,49 @@ export function CheckList({ items, selected, onToggle, variant }) {
 }
 
 export function BodyFields({ data, onChange }) {
+  const set = (field) => (e) => onChange({ ...data, [field]: e.target.value });
+
   return (
     <div className="body-fields">
       <label>
         Current weight (kg)
         <input type="number" inputMode="decimal" min="20" max="350" placeholder="e.g. 70"
-          value={data.weight} onChange={(e) => onChange({ ...data, weight: e.target.value })} />
+          value={data.weight} onChange={set("weight")} />
       </label>
       <label>
         Height (cm)
         <input type="number" inputMode="decimal" min="50" max="250" placeholder="e.g. 165"
-          value={data.height} onChange={(e) => onChange({ ...data, height: e.target.value })} />
+          value={data.height} onChange={set("height")} />
+      </label>
+      <label>
+        Age
+        <input type="number" inputMode="numeric" min="13" max="100" placeholder="e.g. 28"
+          value={data.age} onChange={set("age")} />
+      </label>
+      <label>
+        Sex (used for the calorie formula)
+        <select value={data.sex} onChange={set("sex")}>
+          <option value="">Choose…</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
+      </label>
+      <label className="full">
+        How active are you?
+        <select value={data.activity} onChange={set("activity")}>
+          <option value="">Choose…</option>
+          {ACTIVITY_LEVELS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
+        </select>
       </label>
     </div>
   );
 }
-
 const LAST_STEP = 7;
 
 export default function Onboarding({ onFinish }) {
   const [step, setStep] = useState(1);
   const [profile, setProfile] = useState({
-    name: "", weight: "", height: "", conditions: [], likes: [], dislikes: [],
+    name: "", weight: "", height: "", age: "", sex: "", activity: "", conditions: [], likes: [], dislikes: [],
     allergies: [], cheatFoods: "", cheatDay: "",
   });
 
@@ -50,7 +72,8 @@ export default function Onboarding({ onFinish }) {
   // steps that need an answer before moving on
   const canContinue =
     (step !== 1 || profile.name.trim() !== "") &&
-    (step !== 2 || (isValidWeight(profile.weight) && isValidHeight(profile.height))) &&
+    (step !== 2 || (isValidWeight(profile.weight) && isValidHeight(profile.height) &&
+  isValidAge(profile.age) && profile.sex && profile.activity)) &&
     (step !== 3 || profile.conditions.length > 0);
 
   return (
@@ -73,8 +96,8 @@ export default function Onboarding({ onFinish }) {
       )}
       {step === 2 && (
         <>
-          <h2>Your current weight and height</h2>
-          <p className="hint">Used to work out your BMI. You can update it any time in Settings.</p>
+        <h2>About you</h2>
+<p className="hint">Used to work out your BMI and daily calorie target. You can change it any time in Settings.</p>
           <BodyFields data={profile} onChange={setProfile} />
         </>
       )}

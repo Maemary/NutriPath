@@ -22,3 +22,10 @@ export const MEAL_TIMES = {
 export const DAYS = [
   "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
 ];
+
+export const ACTIVITY_LEVELS = [
+  { id: "sedentary", label: "Mostly sitting (little or no exercise)", factor: 1.2 },
+  { id: "light",     label: "Lightly active (exercise 1–3 days a week)", factor: 1.375 },
+  { id: "moderate",  label: "Moderately active (3–5 days a week)", factor: 1.55 },
+  { id: "very",      label: "Very active (6–7 days a week)", factor: 1.725 },
+];
