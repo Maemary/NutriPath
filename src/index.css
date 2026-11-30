@@ -284,6 +284,17 @@ input::placeholder { color: var(--muted); }
   .body-fields { grid-template-columns: 1fr; }
 }
 .body-fields .full { grid-column: 1 / -1; }
+
+/* "Foods you like" grouped picker */
+.food-groups { display: flex; flex-direction: column; gap: 16px; }
+.food-group-header { display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.food-group-header h3 { margin: 0; font-size: 1rem; color: var(--heading); }
+.food-group-header .why { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.need { font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: rgba(245, 158, 11, .14); color: var(--amber); }
+.need.ok { background: var(--green-soft); color: var(--green); }
+.warning ul { margin: 6px 0 0; padding-left: 20px; }
 .target-bar { height: 6px; background: rgba(255, 255, 255, .3); border-radius: 999px; margin-top: 8px; overflow: hidden; }
 .target-bar div { height: 100%; background: #fff; border-radius: 999px; transition: width .3s; }
 .snack-box { background: var(--green-soft); border: 1px solid var(--green); border-radius: 14px;

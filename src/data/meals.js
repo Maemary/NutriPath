@@ -202,7 +202,7 @@ export const MEALS = [
     id: 24, name: "Rice & vegetable bowl with tofu", mealType: "lunch",
     category: "Plant-based", calories: 430, protein: 18, carbs: 60, fat: 12,
     richIn: ["Fibre", "Calcium", "Iron"],
-    foods: ["Rice", "Vegetables"], allergens: ["Soy"],
+    foods: ["Rice", "Vegetables", "Tofu"], allergens: ["Soy"],
     goodFor: ["High cholesterol", "High blood pressure", "Weight loss"],
     avoidFor: [],
   },

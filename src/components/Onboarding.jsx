@@ -1,6 +1,32 @@
 import { useState } from "react";
-import { CONDITIONS, ALLERGIES, FOODS, DAYS, ACTIVITY_LEVELS } from "../data/options";
-import { isValidWeight, isValidHeight, isValidAge, toggleFood } from "../utils/body";
+import { CONDITIONS, ALLERGIES, FOODS, FOOD_GROUPS, DAYS, ACTIVITY_LEVELS } from "../data/options";
+import { isValidWeight, isValidHeight, isValidAge, toggleFood, hasEnoughLikes } from "../utils/body";
+
+export const LIKES_HINT =
+  "Please pick at least 5 foods: 2 or more carbs, 2 or more proteins and at least 1 fruit or vegetable, so we can build balanced meals for you.";
+
+// "Foods you like", split into groups, each with a live count of how many are picked
+export function FoodGroupPicker({ selected, onToggle }) {
+  return (
+    <div className="food-groups">
+      {FOOD_GROUPS.map((g) => {
+        const count = g.items.filter((i) => selected.includes(i)).length;
+        const ok = count >= g.min;
+        return (
+          <div key={g.name} className="food-group">
+            <div className="food-group-header">
+              <h3>{g.name} <span className="why">{g.why}</span></h3>
+              <span className={`need ${ok ? "ok" : ""}`}>
+                {ok ? "✓ " : ""}{count} picked · at least {g.min}
+              </span>
+            </div>
+            <CheckList items={g.items} selected={selected} onToggle={onToggle} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 
 export function CheckList({ items, selected, onToggle, variant }) {
@@ -74,7 +100,8 @@ export default function Onboarding({ onFinish }) {
     (step !== 1 || profile.name.trim() !== "") &&
     (step !== 2 || (isValidWeight(profile.weight) && isValidHeight(profile.height) &&
   isValidAge(profile.age) && profile.sex && profile.activity)) &&
-    (step !== 3 || profile.conditions.length > 0);
+    (step !== 3 || profile.conditions.length > 0) &&
+    (step !== 4 || hasEnoughLikes(profile.likes));
 
   return (
     <div className="onboarding">
@@ -111,8 +138,8 @@ export default function Onboarding({ onFinish }) {
       {step === 4 && (
         <>
           <h2>What do you like eating?</h2>
-          <CheckList items={FOODS} selected={profile.likes}
-            onToggle={(i) => toggle("likes", i)} />
+          <p className="hint">{LIKES_HINT}</p>
+          <FoodGroupPicker selected={profile.likes} onToggle={(i) => toggle("likes", i)} />
         </>
       )}
       {step === 5 && (

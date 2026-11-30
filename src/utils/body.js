@@ -1,4 +1,11 @@
-import { ACTIVITY_LEVELS } from "../data/options";
+import { ACTIVITY_LEVELS, FOOD_GROUPS } from "../data/options";
+
+// true when the user liked enough foods in every group (e.g. 2 carbs, 2 proteins, 1 fruit/veg)
+export function hasEnoughLikes(likes = []) {
+  return FOOD_GROUPS.every(
+    (g) => g.items.filter((i) => likes.includes(i)).length >= g.min
+  );
+}
 // Weight in kg, height in cm (stored as text from the form, so convert with Number)
 
 export function isValidWeight(w) {

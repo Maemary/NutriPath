@@ -7,10 +7,24 @@ export const ALLERGIES = [
   "Peanuts", "Tree nuts", "Dairy", "Eggs", "Gluten", "Shellfish", "Fish", "Soy",
 ];
 
-export const FOODS = [
-  "Rice", "Beans", "Chicken", "Fish", "Beef", "Eggs", "Oats",
-  "Yam", "Plantain", "Vegetables", "Fruits", "Pasta", "Bread",
+// Foods grouped so users pick a balanced mix; `min` = how many they must like
+export const FOOD_GROUPS = [
+  {
+    name: "Carbs", why: "for energy", min: 2,
+    items: ["Rice", "Yam", "Plantain", "Oats", "Pasta", "Bread"],
+  },
+  {
+    name: "Proteins", why: "for muscle and repair", min: 2,
+    items: ["Chicken", "Fish", "Beef", "Eggs", "Beans", "Tofu"],
+  },
+  {
+    name: "Fruits & vegetables", why: "for vitamins and minerals", min: 1,
+    items: ["Fruits", "Vegetables"],
+  },
 ];
+
+// every food in one list (used for dislikes and to check meal tags)
+export const FOODS = FOOD_GROUPS.flatMap((g) => g.items);
 
 
 export const MEAL_TIMES = {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CONDITIONS, ALLERGIES, FOODS, DAYS, MEAL_TIMES } from "../data/options";
-import { CheckList, BodyFields } from "./Onboarding";
-import { isValidWeight, isValidHeight, isValidAge, toggleFood } from "../utils/body";
+import { CheckList, BodyFields, FoodGroupPicker, LIKES_HINT } from "./Onboarding";
+import { isValidWeight, isValidHeight, isValidAge, toggleFood, hasEnoughLikes } from "../utils/body";
 
 const MEAL_LABELS = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 
@@ -23,13 +23,18 @@ activity: profile.activity ?? "",
   const setTime = (type, value) =>
     setForm((f) => ({ ...f, mealTimes: { ...f.mealTimes, [type]: value } }));
 
-  const canSave =
-    form.name.trim() !== "" &&
-    form.conditions.length > 0 &&
-    isValidWeight(form.weight) &&
-    isValidHeight(form.height) &&
-    isValidAge(form.age) && form.sex !== "" && form.activity !== "" &&
-    Object.values(form.mealTimes).every((t) => t !== ""); // no empty meal times
+  // list exactly what still needs fixing, so the user knows why Save is greyed out
+  const problems = [];
+  if (form.name.trim() === "") problems.push("enter your name");
+  if (!isValidWeight(form.weight)) problems.push("enter a weight between 20 and 350 kg");
+  if (!isValidHeight(form.height)) problems.push("enter a height between 50 and 250 cm");
+  if (!isValidAge(form.age)) problems.push("enter an age between 13 and 100");
+  if (form.sex === "") problems.push("choose your sex");
+  if (form.activity === "") problems.push("choose how active you are");
+  if (form.conditions.length === 0) problems.push("pick at least one health goal");
+  if (!hasEnoughLikes(form.likes)) problems.push("like at least 2 carbs, 2 proteins and 1 fruit or vegetable");
+  if (Object.values(form.mealTimes).some((t) => t === "")) problems.push("fill in all meal times");
+  const canSave = problems.length === 0;
 
   return (
     <div className="settings">
@@ -56,8 +61,8 @@ activity: profile.activity ?? "",
 
       <section>
         <h2>Foods you like</h2>
-        <CheckList items={FOODS} selected={form.likes}
-          onToggle={(i) => toggle("likes", i)} />
+        <p className="hint">{LIKES_HINT}</p>
+        <FoodGroupPicker selected={form.likes} onToggle={(i) => toggle("likes", i)} />
       </section>
 
       <section>
@@ -98,7 +103,10 @@ activity: profile.activity ?? "",
       </section>
 
       {!canSave && (
-        <p className="warning">Please enter your name, a valid weight (20–350 kg) and height (50–250 cm), pick at least one health goal and fill in all meal times.</p>
+        <div className="warning">
+          To save, please:
+          <ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul>
+        </div>
       )}
       <div className="buttons">
         <button disabled={!canSave} onClick={() => onSave(form)}>Save changes</button>
