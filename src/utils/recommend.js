@@ -86,5 +86,8 @@ export function suggestSnacks(profile, remaining) {
     s.calories <= remaining &&
     !s.allergens.some((a) => profile.allergies.includes(a)) &&
     !s.foods.some((f) => dislikes.includes(f))
-  ).slice(0, 3);
+  )
+    // most filling first, so a big gap (e.g. weight gain) gets useful suggestions
+    .sort((a, b) => b.calories - a.calories)
+    .slice(0, 3);
 }
