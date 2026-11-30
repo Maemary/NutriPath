@@ -23,6 +23,16 @@ export const FOOD_GROUPS = [
   },
 ];
 
+// Small picture shown next to each food / allergy (change any emoji here)
+export const ICONS = {
+  // foods
+  Rice: "🍚", Yam: "🍠", Plantain: "🍌", Oats: "🥣", Pasta: "🍝", Bread: "🍞",
+  Chicken: "🍗", Fish: "🐟", Beef: "🥩", Eggs: "🥚", Beans: "🫘", Tofu: "🧈",
+  Fruits: "🍎", Vegetables: "🥦",
+  // allergies
+  Peanuts: "🥜", "Tree nuts": "🌰", Dairy: "🥛", Gluten: "🌾", Shellfish: "🦐", Soy: "🫛",
+};
+
 // every food in one list (used for dislikes and to check meal tags)
 export const FOODS = FOOD_GROUPS.flatMap((g) => g.items);
 

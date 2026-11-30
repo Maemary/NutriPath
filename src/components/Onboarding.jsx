@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CONDITIONS, ALLERGIES, FOODS, FOOD_GROUPS, DAYS, ACTIVITY_LEVELS } from "../data/options";
+import { CONDITIONS, ALLERGIES, FOODS, FOOD_GROUPS, DAYS, ACTIVITY_LEVELS, ICONS } from "../data/options";
 import { isValidWeight, isValidHeight, isValidAge, toggleFood, hasEnoughLikes } from "../utils/body";
 
 export const LIKES_HINT =
@@ -39,6 +39,7 @@ export function CheckList({ items, selected, onToggle, variant }) {
             checked={selected.includes(item)}
             onChange={() => onToggle(item)}
           />
+          {ICONS[item] && <span className="item-icon" aria-hidden="true">{ICONS[item]}</span>}
           {item}
         </label>
       ))}
