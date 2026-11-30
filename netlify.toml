@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"   # how to build the app
+  publish = "dist"            # the folder Netlify puts online
+
+[build.environment]
+  NODE_VERSION = "22"         # same Node version as your PC (Vite 8 needs a recent one)
