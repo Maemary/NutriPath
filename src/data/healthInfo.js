@@ -1,0 +1,92 @@
+// Tips shown for each health goal (keys must match CONDITIONS in options.js)
+export const TIPS = {
+  "Weight loss": [
+    "Fill half your plate with vegetables. They're filling and low in calories.",
+    "Drink a glass of water before meals. Thirst is often mistaken for hunger.",
+    "Aim for slow, steady loss of about 0.5–1 kg a week. It's easier to keep off.",
+  ],
+  "Weight gain": [
+    "Eat every 3–4 hours and add healthy snacks like nuts, yogurt or avocado.",
+    "Add calorie-dense healthy foods: nut butters, olive oil, whole milk.",
+    "Pair eating with strength exercise so you build muscle, not just fat.",
+  ],
+  "Diabetes": [
+    "Choose whole grains over white rice and white bread.",
+    "Keep starchy foods (yam, rice, plantain) to about a quarter of your plate.",
+    "Don't skip meals, and check your blood sugar as your doctor advises.",
+  ],
+  "High blood pressure": [
+    "Cut down on salt and stock cubes. Flavour with herbs and spices instead.",
+    "Potassium-rich foods like bananas, plantain and leafy greens can help.",
+    "Limit processed and canned foods, which are often high in salt.",
+  ],
+  "High cholesterol": [
+    "Choose grilled, boiled or baked food over fried.",
+    "Oats and beans contain soluble fibre, which helps lower cholesterol.",
+    "Swap fatty red meat for fish or skinless chicken more often.",
+  ],
+  "PCOS": [
+    "Balance each meal with protein, fibre and healthy fats to keep blood sugar steady.",
+    "Regular physical activity can improve how your body uses insulin.",
+    "Limit sugary drinks and refined snacks.",
+  ],
+  "Anaemia": [
+    "Eat iron-rich foods: beans, leafy greens, lean red meat and fish.",
+    "Have vitamin C (oranges, peppers) with iron-rich meals to absorb more iron.",
+    "Avoid tea or coffee right after meals. They can reduce iron absorption.",
+  ],
+  "Ulcer / Acid reflux": [
+    "Eat smaller meals more often instead of a few large ones.",
+    "Avoid very spicy, fried or acidic foods if they trigger symptoms.",
+    "Wait 2–3 hours after eating before lying down.",
+  ],
+  "General healthy eating": [
+    "Aim for a colourful plate. Different colours mean different nutrients.",
+    "Drink water throughout the day, not just when you're thirsty.",
+    "Try to move for at least 30 minutes on most days.",
+  ],
+};
+
+export const FACTS = [
+  "Your body is about 50–60% water. Even mild dehydration can lower your energy and focus.",
+  "Fibre keeps you full for longer. Most adults need around 25–30 g a day, and many get less.",
+  "It takes about 20 minutes for your brain to register that you're full, so eating slowly helps.",
+  "Leafy greens like spinach and ugwu are rich in iron and folate.",
+  "Eating vitamin C with iron-rich foods helps your body absorb more of the iron.",
+  "Short sleep is linked to stronger hunger and cravings the next day.",
+  "Beans and lentils give you protein and fibre together, which means steady energy.",
+  "Oily fish such as mackerel, sardines and salmon are rich in omega-3 fats, which support heart health.",
+  "Whole grains keep the bran and germ, where most of the fibre, B vitamins and minerals are.",
+  "Many packaged foods hide salt and sugar. Checking labels is a quick win.",
+];
+
+export const FAQS = [
+  {
+    q: "How are my meals chosen?",
+    a: "Meals are matched to your health goals and the foods you like. Anything with your allergens, foods you don't like, or foods that don't suit your condition is removed.",
+  },
+  {
+    q: "Why does my plan change each day?",
+    a: "For variety. Your plan stays the same for the whole day and refreshes at midnight. You can also pick an alternative for any meal.",
+  },
+  {
+    q: "What is BMI?",
+    a: "Body Mass Index is your weight (kg) divided by your height (m) squared. 18.5–24.9 is the healthy range for most adults, but it's only a rough guide. It doesn't account for muscle, age or body shape.",
+  },
+  {
+    q: "Can I change my answers?",
+    a: "Yes. Tap ⚙️ Settings to update your weight, height, goals, likes, dislikes, allergies, cheat day and meal times.",
+  },
+  {
+    q: "Are cheat days okay?",
+    a: "An occasional treat can make healthy eating easier to stick with. Keep it to one moderate meal, and take extra care if you have diabetes or high blood pressure.",
+  },
+  {
+    q: "Why didn't I get a notification?",
+    a: "Notifications only arrive while the app or browser is open, and only if you allowed them. Also check that Do Not Disturb is off on your device.",
+  },
+  {
+    q: "Is this medical advice?",
+    a: "No. The app gives general suggestions. Always follow your doctor's or dietitian's advice for your condition.",
+  },
+];

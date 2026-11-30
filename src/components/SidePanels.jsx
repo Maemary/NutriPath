@@ -1,0 +1,58 @@
+import { useState } from "react";
+import { TIPS, FACTS, FAQS } from "../data/healthInfo";
+
+// Left side: tips for the user's goals + a "fact of the day"
+export function TipsPanel({ profile }) {
+  // start on a different fact each day
+  const [factIndex, setFactIndex] = useState(
+    () => Math.floor(Date.now() / 86400000) % FACTS.length
+  );
+
+  const goals = profile?.conditions?.length ? profile.conditions : ["General healthy eating"];
+
+  return (
+    <aside className="side side-left">
+      <div className="side-card fact-card">
+        <h3>💡 Did you know?</h3>
+        <p>{FACTS[factIndex]}</p>
+        <button className="link-btn" onClick={() => setFactIndex((factIndex + 1) % FACTS.length)}>
+          Another fact →
+        </button>
+      </div>
+
+      <div className="side-card">
+        <h3>🥗 Tips for you</h3>
+        {goals.map((goal) => (
+          <div key={goal} className="tip-group">
+            <span className="tip-goal">{goal}</span>
+            <ul>
+              {(TIPS[goal] || []).map((tip) => <li key={tip}>{tip}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
+// Right side: FAQs (tap a question to open it)
+export function FaqPanel() {
+  return (
+    <aside className="side side-right">
+      <div className="side-card">
+        <h3>❓ FAQs</h3>
+        {FAQS.map(({ q, a }) => (
+          <details key={q} className="faq">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div className="side-card water-card">
+        <h3>💧 Stay hydrated</h3>
+        <p>Aim for about 6–8 glasses of water a day, more if it's hot or you're active.</p>
+      </div>
+    </aside>
+  );
+}
